@@ -35,28 +35,10 @@ pub fn main() !void {
     const fb = window.getFramebufferSize();
     gl.viewport(0, 0, fb[0], fb[1]);
 
-
-
     // VBA => Vertex Buffer Array
     var va: Uint = undefined;
     gl.genVertexArrays(1, &va);
     gl.bindVertexArray(va);
-
-    const positions = [_]f32{
-        -50, -50,
-         50, -50,
-         50,  50,
-        -50,  50,
-    };
-    _ = positions;
-
-    const colors = [_]f32 {
-        1.0, 0.0, 0.0,
-        0.0, 1.0, 0.0,
-        0.0, 0.0, 1.0,
-        1.0, 1.0, 1.0,
-    };
-    _ = colors;
 
     const position_attib_index: Uint = 0;
     gl.enableVertexAttribArray(position_attib_index);
@@ -65,6 +47,8 @@ pub fn main() !void {
     gl.enableVertexAttribArray(color_attrib_index);
 
     const positions_and_colors = [_]f32 {
+    // Positions are given in world coordinates
+    //    x    y   r    g    b
         -50, -50, 1.0, 0.0, 0.0,
          50, -50, 0.0, 1.0, 0.0,
          50,  50, 0.0, 0.0, 1.0,
